@@ -89,7 +89,7 @@ export async function PATCH(
 
     // Procesar TeamAdmins si se proporcionan
     if (teamAdminEmails && teamAdminEmails.length > 0) {
-      const teamAdminUserIds: string[] = [];
+      const teamAdminUserIds: any[] = [];
       for (const email of teamAdminEmails) {
         let teamAdminUser = await User.findOne({ email: email.toLowerCase() });
         
@@ -103,7 +103,7 @@ export async function PATCH(
         }
         // No cambiar role del usuario existente - el rol se determina por estar en xalenge.teamAdmins
         
-        teamAdminUserIds.push(teamAdminUser._id.toString());
+        teamAdminUserIds.push(teamAdminUser._id);
       }
       xalenge.teamAdmins = teamAdminUserIds;
     } else if (teamAdminIds && teamAdminIds.length > 0) {
@@ -127,7 +127,7 @@ export async function PATCH(
         );
       }
 
-      xalenge.comportamientos = comportamientos.map((c) => c._id.toString());
+      xalenge.comportamientos = comportamientos.map((c) => c._id);
     }
 
     await xalenge.save();

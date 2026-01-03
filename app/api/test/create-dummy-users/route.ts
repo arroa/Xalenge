@@ -58,8 +58,7 @@ export async function POST(request: NextRequest) {
         },
         visibilityMode: "ModoIntra",
       });
-      orgAdmin.organizaciones = [organizacion._id];
-      await orgAdmin.save();
+      // orgAdmin ya no necesita organizaciones - el rol se determina por Organizacion.orgAdmin
     }
 
     // Crear Comportamientos

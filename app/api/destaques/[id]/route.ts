@@ -121,23 +121,27 @@ export async function PATCH(
       const teamMemberDestacadoPor = await TeamMember.findById(
         destacadoPor._id
       );
-      await emailService.notifyDestaqueAprobado(
-        teamMemberDestacadoPor.email,
-        teamMemberDestacadoPor.supervisorEmail,
-        destacadoPor.nombre,
-        destacadoA.nombre,
-        xalenge.nombre
-      );
+      if (teamMemberDestacadoPor) {
+        await emailService.notifyDestaqueAprobado(
+          teamMemberDestacadoPor.email,
+          teamMemberDestacadoPor.supervisorEmail,
+          destacadoPor.nombre,
+          destacadoA.nombre,
+          xalenge.nombre
+        );
+      }
     } else if (action === "Moderado") {
       // Notificar a TeamMember
       const teamMemberDestacadoPor = await TeamMember.findById(
         destacadoPor._id
       );
-      await emailService.notifyDestaqueModerado(
-        teamMemberDestacadoPor.email,
-        motivoModeracion || "Tu destaque requiere edición",
-        xalenge.nombre
-      );
+      if (teamMemberDestacadoPor) {
+        await emailService.notifyDestaqueModerado(
+          teamMemberDestacadoPor.email,
+          motivoModeracion || "Tu destaque requiere edición",
+          xalenge.nombre
+        );
+      }
     }
     // Anulado no envía email
 

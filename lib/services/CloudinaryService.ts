@@ -19,7 +19,7 @@ export class CloudinaryService {
     folder: string = "xalenge/comportamientos"
   ): Promise<{ url: string; publicId: string }> {
     try {
-      const result = await cloudinary.uploader.upload(file, {
+      const result = await cloudinary.uploader.upload(file as string, {
         folder,
         resource_type: "image",
         transformation: [

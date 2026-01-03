@@ -23,7 +23,7 @@ export function getAuthUser(request: NextRequest): JWTPayload | null {
  * Verifica que el usuario tenga uno de los roles permitidos
  */
 export function hasRole(user: JWTPayload | null, allowedRoles: UserRole[]): boolean {
-  if (!user) return false;
+  if (!user || !user.role) return false;
   return allowedRoles.includes(user.role);
 }
 
